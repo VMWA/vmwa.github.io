@@ -6,6 +6,7 @@
 		
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#1a1a14">
 		<title>Vilhelm Martinsson · Full-stack engineer · Sweden</title>
 		<meta name="description" content="Full-stack engineer with a product focus based in Karlstad, Sweden. I build production-ready web applications, real-time systems, and practical AI features for startups and small teams. Primarily remote.">
 		<meta name="robots" content="index, follow">
@@ -31,90 +32,86 @@
 		{"@context":"https://schema.org","@type":"WebSite","name":"Vilhelm Martinsson","url":"https://www.vilhelmmartinsson.com/","description":"Full-stack engineer with a product focus based in Karlstad, Sweden. Production-ready web applications, real-time systems, and practical AI features for startups and small teams. Primarily remote.","publisher":{"@type":"Person","name":"Vilhelm Martinsson"},"inLanguage":"en"}
 		</script>
 
-		<link rel="preconnect" href="https://unpkg.com">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
 
 		<link rel="stylesheet" href="static/css/styles.css">
-		<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 	</head>
 	<body>
-		<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-			<i class="fas fa-bars" aria-hidden="true"></i>
-		</button>
+		<header class="site-header">
+			<a class="nav-brand" href="#hero">
+				<img
+					src="static/images/vmwa-background.svg"
+					alt="Vilhelm Martinsson"
+					width="44"
+					height="44"
+					decoding="async"
+				>
+			</a>
 
-		<nav class="nav" id="site-nav">
-            <div class="nav-container">
-				<ul class="nav-menu">
-					<li><a href="#services" class="nav-link">Services</a></li>
-					<li><a href="#how-i-work" class="nav-link">How I work</a></li>
-					<li><a href="#selected-work" class="nav-link">Clients</a></li>
-					<li><a href="#testimonials" class="nav-link">Testimonials</a></li>
-					<li><a href="#contact" class="nav-link">Contact</a></li>
-				</ul>
-			</div>
-		</nav>
+			<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+				<svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+				<svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+			</button>
+
+			<nav class="nav" id="site-nav">
+				<div class="nav-container">
+					<ul class="nav-menu">
+						<li><a href="#services" class="nav-link">Services</a></li>
+						<li><a href="#how-i-work" class="nav-link">How I work</a></li>
+						<li><a href="#selected-work" class="nav-link">Clients</a></li>
+						<li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+						<li><a href="#contact" class="nav-link">Contact</a></li>
+					</ul>
+				</div>
+			</nav>
+		</header>
 
 		<main>
 		<section id="hero">
-
-				<div class="hero-content">
-					<img
-						id="logo"
-						alt="Vilhelm Martinsson, full-stack engineer and developer, Sweden"
-						src="static/images/vmwa-background.svg"
-						fetchpriority="high"
-						decoding="async"
-					/>
-			
-					<h1 class="hero-title animate-slide-up">
-						Vilhelm Martinsson
-					</h1>
-			
-				<h2 class="hero-subtitle animate-slide-up">
-					Full-stack engineer · Sweden
-				</h2>
-
-					<hr class="hero-separator animate-fade-in" aria-hidden="true" />
-
-					<p class="hero-tagline animate-fade-in">
-						Full-stack engineer with a product focus. I build web applications, real-time systems, and practical AI features for startups and small teams.
-					</p>
-
-					<div class="hero-cta animate-fade-in">
-						<a
-							class="button"
-							href="#contact"
-							aria-label="Contact Vilhelm Martinsson"
-						>
-							Contact
-						</a>
-					</div>
+			<div class="hero-inner">
+				<p class="hero-eyebrow">Full-stack engineer · Karlstad, Sweden</p>
+				<h1 class="hero-title">Vilhelm Martinsson</h1>
+				<p class="hero-lede">
+					I build web applications, real-time systems, and AI features, from first sketch to production. Primarily remote.
+				</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="mailto:vilhelmmartinsson@gmail.com">Email me</a>
+					<a class="btn btn-secondary" href="#selected-work">See clients</a>
 				</div>
-			</section>
+			</div>
+			<img
+				class="hero-image"
+				src="static/images/varmland.png"
+				alt="View over lakes, fields, and forest in Värmland, Sweden"
+				width="1819"
+				height="609"
+				fetchpriority="high"
+				decoding="async"
+			>
+		</section>
 
 			<section class="services" id="services">
-				<h2 class="mb-5" data-aos="fade-left">Services</h2>
+				<h2 class="mb-5">Services</h2>
 			
 				<div class="service-grid">
 			
-					<article class="service" data-aos="fade-up">
+					<article class="service">
 						<h3>Product development</h3>
 						<p>
 							Web apps from early version to production: UI, APIs, data, and deployment, for startups and small teams.
 						</p>
 					</article>
 			
-					<article class="service" data-aos="fade-up" data-aos-delay="75">
+					<article class="service">
 						<h3>Real-time systems</h3>
 						<p>
 							Live updates over WebSockets: queues and long-running jobs that stay fast and reliable under load.
 						</p>
 					</article>
 			
-					<article class="service" data-aos="fade-up" data-aos-delay="150">
+					<article class="service">
 						<h3>AI features</h3>
 						<p>
 							AI wired into real workflows: agents, generation, automation, built for cost, latency, and failure.
@@ -125,12 +122,12 @@
 			</section>
 
 			<section class="collaboration" id="how-i-work">
-				<h2 class="mb-5" data-aos="fade-left">How I work</h2>
+				<h2 class="mb-5">How I work</h2>
 				<div class="collaboration-inner">
-					<p class="collaboration-lede" data-aos="fade-up">
+					<p class="collaboration-lede">
 						Two ways to work together: a scoped project with a clear end, or a monthly retainer for ongoing capacity. Short path from idea to production. Primarily remote.
 					</p>
-					<div class="collaboration-modes" data-aos="fade-up">
+					<div class="collaboration-modes">
 						<article class="collaboration-mode card">
 							<h3>Project work</h3>
 							<p>A clear goal with a clear end: an MVP, an internal tool, or a defined piece of a product. I scope it, build it, and hand over something that runs in production.</p>
@@ -140,15 +137,15 @@
 							<p>A set amount of time each month for features, fixes, and whatever comes up. Steady capacity without a full-time hire, with room to shift when priorities change.</p>
 						</article>
 					</div>
-					<p class="collaboration-note" data-aos="fade-up">
+					<p class="collaboration-note">
 						I use AI tools to move faster. I still direct the architecture, weigh design tradeoffs, and review what goes to production.
 					</p>
 				</div>
 			</section>
 
 		<section class="technologies" id="technologies">
-			<h2 class="mb-5" data-aos="fade-left">Technologies</h2>
-			<div class="technologies-inner" data-aos="fade-up">
+			<h2 class="mb-5">Technologies</h2>
+			<div class="technologies-inner">
 				<div class="tech-group">
 					<h3 class="tech-group-title">Backend</h3>
 					<p class="tech-group-list">Python, Django, Django REST, PostgreSQL</p>
@@ -169,9 +166,9 @@
 		</section>
 
 		<section id="selected-work" class="projects-section">
-			<h2 class="mb-5" data-aos="fade-left">Clients</h2>
+			<h2 class="mb-5">Clients</h2>
 			<ul class="project-grid">
-				<li class="project-card" data-aos="fade-up">
+				<li class="project-card">
 					<header class="project-card-header">
 						<div class="project-card-logo">
 							<a href="https://www.srsregatta.se/" target="_blank" rel="noopener noreferrer" aria-label="SRS Regatta website">
@@ -183,7 +180,7 @@
 					<p class="project-card-summary">Sailing race management for clubs: series and events, competitors, results, and role-based access for owners, admins, and members.</p>
 					<p class="project-card-tech">Django · DRF · Djoser · Channels · Redis · PostgreSQL · Nuxt</p>
 				</li>
-				<li class="project-card" data-aos="fade-up" data-aos-delay="50">
+				<li class="project-card">
 					<header class="project-card-header">
 						<div class="project-card-logo">
 							<img src="static/images/webbstream.png" alt="" loading="lazy" decoding="async">
@@ -193,7 +190,7 @@
 					<p class="project-card-summary">Internal platform for multi-site content operations: WordPress publishing, AI drafting, webhooks, scraping, and background jobs with live progress.</p>
 					<p class="project-card-tech">Django · DRF · Celery · Redis · PostgreSQL · Channels · Vue</p>
 				</li>
-				<li class="project-card" data-aos="fade-up" data-aos-delay="100">
+				<li class="project-card">
 					<header class="project-card-header">
 						<div class="project-card-logo">
 							<img src="static/images/grannkampen.svg" alt="" loading="lazy" decoding="async">
@@ -203,7 +200,7 @@
 					<p class="project-card-summary">Live quiz MVP: join by code, timed rounds, real-time scoring over WebSockets, scheduled starts, and Swish payouts for prizes.</p>
 					<p class="project-card-tech">Django · DRF · Channels · Celery · Redis · PostgreSQL · Nuxt</p>
 				</li>
-				<li class="project-card" data-aos="fade-up" data-aos-delay="150">
+				<li class="project-card">
 					<header class="project-card-header">
 						<div class="project-card-logo">
 							<img src="static/images/halsoformedlingen.jpg" alt="" loading="lazy" decoding="async">
@@ -213,7 +210,7 @@
 					<p class="project-card-summary">Marketplace MVP for a Swedish health startup: categorized inquiries, partner matching and alerts, and orders tied to those inquiries.</p>
 					<p class="project-card-tech">Django · DRF · Djoser · PostgreSQL · Vue · Mailgun</p>
 				</li>
-				<li class="project-card" data-aos="fade-up" data-aos-delay="200">
+				<li class="project-card">
 					<header class="project-card-header">
 						<div class="project-card-logo">
 							<img src="static/images/franke.svg" alt="" loading="lazy" decoding="async">
@@ -228,22 +225,22 @@
 
 
 			<section class="reviews" id="testimonials">
-				<h2 class="mb-5" data-aos="fade-left">Testimonials</h2>
+				<h2 class="mb-5">Testimonials</h2>
 				<div>
-					<div class="card" data-aos="fade-up">
-						<p class="mb-3">
+					<div class="card">
+						<p>
 							"Vilhelm has been helping us develop a custom content management system using Django, Django REST, Celery, and third-party APIs. It allows us to manage multiple sites, schedule articles, and generate images with ease. The ongoing, iterative approach has been smooth, and we're very pleased with the result."
 						</p>
 						<small>Anders Gärme, Webbstream</small>
 					</div>
-					<div class="card" data-aos="fade-up" data-aos-delay="75">
-						<p class="mb-3">
+					<div class="card">
+						<p>
 							"Vilhelm developed our MVP for a live, local quiz competition, covering both front and back end, and enabling players to compete for cash prizes with Swish payments. The development process has been efficient, and the final product meets our needs perfectly."
 						</p>
 						<small>Andreas Asplund, Grannkampen</small>
 					</div>
-					<div class="card" data-aos="fade-up" data-aos-delay="150">
-						<p class="mb-3">
+					<div class="card">
+						<p>
 							"Vilhelm has helped us with everything from requirements, design, development and implementation of our web application. The collaboration has been very good from start to finish and the project was delivered according to plan!"
 						</p>
 						<small>Linus Lindeborg, Hälsoförmedlingen</small>
@@ -252,8 +249,8 @@
 			</section>
 
 			<section class="community" id="community">
-				<h2 class="mb-5" data-aos="fade-left">Python Builders Sweden</h2>
-				<div class="community-inner" data-aos="fade-up">
+				<h2 class="mb-5">Community</h2>
+				<div class="community-inner">
 					<img
 						class="community-logo"
 						src="static/images/python-builders-sweden.jpg"
@@ -270,8 +267,6 @@
 						<p class="community-links">
 							<a href="https://www.facebook.com/groups/1436169713303177" target="_blank" rel="noopener noreferrer">Facebook</a>
 							<span class="community-links-sep" aria-hidden="true">·</span>
-							<a href="https://discord.gg/6pf24pZM9C" target="_blank" rel="noopener noreferrer">Discord</a>
-							<span class="community-links-sep" aria-hidden="true">·</span>
 							<a href="https://www.linkedin.com/groups/9014890/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 						</p>
 					</div>
@@ -281,11 +276,11 @@
 
 		<footer>
 			<section id="contact" class="contact-section">
-				<h2 class="mb-5" data-aos="fade-left">
+				<h2 class="mb-5">
 					Contact
 				</h2>
 
-				<p data-aos="fade-up">
+				<p>
 					Got a project, or need ongoing help?
 					<a href="mailto:vilhelmmartinsson@gmail.com">Email me</a>.
 				</p>
@@ -294,17 +289,17 @@
 					<ul class="social-links">
 						<li>
 							<a aria-label="Email" href="mailto:vilhelmmartinsson@gmail.com">
-								<i class="fas fa-envelope" aria-hidden="true"></i>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
 							</a>
 						</li>
 						<li>
 							<a aria-label="GitHub" href="https://github.com/VMWA">
-								<i class="fab fa-github" aria-hidden="true"></i>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
 							</a>
 						</li>
 						<li>
 							<a aria-label="LinkedIn" href="https://www.linkedin.com/in/vilhelm-martinsson/">
-								<i class="fab fa-linkedin" aria-hidden="true"></i>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
 							</a>
 						</li>
 					</ul>
@@ -315,7 +310,6 @@
 			</div>
 		</footer>
 
-		<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
 		<script src="static/js/script.js"></script>
 	</body>
 </html>

@@ -1,87 +1,55 @@
 (function() {
+    const root = document.documentElement;
     const nav = document.querySelector('.nav');
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelectorAll('.nav-link');
-    let lockedScrollY = 0;
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+    function isOpen() {
+        return nav.classList.contains('active');
+    }
 
     function setMenuOpen(open) {
-        const icon = hamburger.querySelector('i');
         hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
         hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
-        icon.classList.toggle('fa-bars', !open);
-        icon.classList.toggle('fa-times', open);
-
-        if (open) {
-            // Capture scroll BEFORE position:fixed — otherwise scrollY becomes 0
-            // and closing the menu always jumps back to the top.
-            lockedScrollY = window.scrollY;
-            document.body.style.top = '-' + lockedScrollY + 'px';
-            document.body.classList.add('nav-active');
-            nav.classList.add('active');
-        } else {
-            nav.classList.remove('active');
-            document.body.classList.remove('nav-active');
-            document.body.style.top = '';
-            window.scrollTo(0, lockedScrollY);
-        }
+        nav.classList.toggle('active', open);
+        root.classList.toggle('nav-open', open);
     }
 
     hamburger.addEventListener('click', () => {
-        setMenuOpen(!nav.classList.contains('active'));
+        setMenuOpen(!isOpen());
     });
 
     navLinks.forEach(link => {
         link.addEventListener('click', (event) => {
-            if (!nav.classList.contains('active')) {
+            if (!isOpen()) {
                 return;
             }
 
             const href = link.getAttribute('href');
             const target = href && href.startsWith('#') ? document.querySelector(href) : null;
-            // Measure while the body is still scroll-locked (visual offset intact)
-            const targetY = target
-                ? lockedScrollY + target.getBoundingClientRect().top
-                : lockedScrollY;
 
-            nav.classList.remove('active');
-            document.body.classList.remove('nav-active');
-            document.body.style.top = '';
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', 'Menu');
-            hamburger.querySelector('i').classList.add('fa-bars');
-            hamburger.querySelector('i').classList.remove('fa-times');
+            setMenuOpen(false);
 
             if (target) {
                 event.preventDefault();
-                window.scrollTo(0, targetY);
+                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                target.scrollIntoView({ behavior: behavior, block: 'start' });
                 history.pushState(null, '', href);
-            } else {
-                window.scrollTo(0, lockedScrollY);
             }
         });
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && nav.classList.contains('active')) {
+        if (event.key === 'Escape' && isOpen()) {
             setMenuOpen(false);
+            hamburger.focus();
         }
     });
 
-    document.addEventListener('DOMContentLoaded', function() {
-        // On narrow viewports, AOS fade-left starts off-screen and causes sideways scroll
-        if (window.matchMedia('(max-width: 768px)').matches) {
-            document.querySelectorAll('[data-aos="fade-left"]').forEach(function(el) {
-                el.setAttribute('data-aos', 'fade-up');
-            });
-        }
-
-        if (typeof AOS !== 'undefined') {
-            AOS.init({
-                duration: 1000,
-                once: true,
-                offset: 60,
-                disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            });
+    mobileQuery.addEventListener('change', (event) => {
+        if (!event.matches && isOpen()) {
+            setMenuOpen(false);
         }
     });
 })();
