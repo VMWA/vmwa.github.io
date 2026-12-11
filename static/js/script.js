@@ -52,4 +52,39 @@
             setMenuOpen(false);
         }
     });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const revealItems = document.querySelectorAll([
+            'main > section:not(#hero) > h2',
+            '.service',
+            '.collaboration-lede',
+            '.collaboration-mode',
+            '.collaboration-note',
+            '.tech-group',
+            '.project-card',
+            '.reviews .card',
+            '.community-inner',
+            '.contact-section > *'
+        ].join(', '));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries
+                .filter((entry) => entry.isIntersecting)
+                .forEach((entry, index) => {
+                    entry.target.style.setProperty('--reveal-delay', `${index * 0.08}s`);
+                    entry.target.classList.add('is-in');
+                    observer.unobserve(entry.target);
+                });
+        }, {
+            rootMargin: '0px 0px -8% 0px'
+        });
+
+        root.classList.add('js-reveal');
+        revealItems.forEach((item) => {
+            item.classList.add('reveal');
+            observer.observe(item);
+        });
+    }
 })();

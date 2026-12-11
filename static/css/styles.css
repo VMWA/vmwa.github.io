@@ -268,7 +268,7 @@ main > section#technologies > h2.mb-5::before {
 #hero .hero-inner {
     max-width: calc(var(--content-w) + 2 * var(--section-x));
     margin: 0 auto;
-    padding: clamp(3rem, 9vh, 6rem) var(--section-x) clamp(1.5rem, 4vh, 3rem);
+    padding: clamp(3rem, 9vh, 6rem) var(--section-x) clamp(var(--space-xl), 4vh, var(--space-2xl));
 }
 
 #hero .hero-eyebrow {
@@ -293,7 +293,7 @@ main > section#technologies > h2.mb-5::before {
 
 #hero .hero-lede {
     max-width: 34rem;
-    margin: 0 0 2.25rem;
+    margin: 0 0 var(--space-xl);
     font-size: clamp(1.05rem, 1.4vw, 1.25rem);
     line-height: 1.5;
     color: var(--text-muted);
@@ -305,6 +305,60 @@ main > section#technologies > h2.mb-5::before {
     gap: 1rem;
 }
 
+#hero .hero-now {
+    max-width: 36rem;
+    margin: var(--space-xl) 0 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+#hero .hero-now-label {
+    display: block;
+    margin-bottom: 1rem;
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    color: var(--pine);
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+#hero .hero-inner > * {
+    animation: hero-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+#hero .hero-eyebrow { animation-delay: 0.05s; }
+#hero .hero-title   { animation-delay: 0.12s; }
+#hero .hero-lede    { animation-delay: 0.19s; }
+#hero .hero-actions { animation-delay: 0.26s; }
+#hero .hero-now     { animation-delay: 0.33s; }
+
+/* Uses `translate`, not `transform`, so card hover lifts still apply. Transition list keeps those hover properties. */
+.js-reveal .reveal {
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.15s ease, transform 0.15s ease, background-color 0.35s ease;
+    transition-delay: var(--reveal-delay, 0s), var(--reveal-delay, 0s), 0s, 0s, 0s;
+}
+
+.js-reveal .reveal.is-in {
+    opacity: 1;
+    translate: none;
+}
+
 .btn {
     display: inline-block;
     padding: 0.8rem 1.4rem;
@@ -314,7 +368,22 @@ main > section#technologies > h2.mb-5::before {
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    box-shadow: 3px 3px 0 rgba(45, 74, 28, 0.28);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+        transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0 rgba(45, 74, 28, 0.4);
+    }
+}
+
+.btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 rgba(45, 74, 28, 0);
+    transition-duration: 0.05s;
 }
 
 .btn-primary {
@@ -418,11 +487,18 @@ section.collaboration .collaboration-mode {
     border-radius: 0;
     padding: var(--card-pad);
     box-shadow: 3px 3px 0 rgba(45, 74, 28, 0.28);
-    transition: box-shadow 0.15s ease;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 section.collaboration .collaboration-mode:hover {
     box-shadow: 4px 4px 0 rgba(45, 74, 28, 0.4);
+}
+
+@media (hover: hover) {
+    section.collaboration .collaboration-mode:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 rgba(45, 74, 28, 0.4);
+    }
 }
 
 @media (min-width: 720px) {
@@ -492,11 +568,18 @@ section#selected-work {
     border-radius: 0;
     text-align: left;
     box-shadow: 3px 3px 0 rgba(45, 74, 28, 0.28);
-    transition: box-shadow 0.15s ease;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .project-card:hover {
     box-shadow: 4px 4px 0 rgba(45, 74, 28, 0.4);
+}
+
+@media (hover: hover) {
+    .project-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 rgba(45, 74, 28, 0.4);
+    }
 }
 
 .project-card-header {
@@ -582,8 +665,20 @@ section#selected-work {
     }
 
     .project-card,
-    section.collaboration .collaboration-mode {
+    section.collaboration .collaboration-mode,
+    .btn {
         transition: none;
+    }
+
+    .project-card:hover,
+    section.collaboration .collaboration-mode:hover,
+    .btn:hover,
+    .btn:active {
+        transform: none;
+    }
+
+    #hero .hero-inner > * {
+        animation: none;
     }
 }
 
